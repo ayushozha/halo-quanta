@@ -46,7 +46,7 @@ finetune:
   generated_with: []
   eval_command: python quanta/experiment.py eval
   eval_data: https://huggingface.co/datasets/ayushozha/quanta-bell-records/blob/main/eval.jsonl
-  post: ''
+  post: https://x.com/ojhaayush/status/2132385036548669917
 partner:
   used: ''
   url: ''
