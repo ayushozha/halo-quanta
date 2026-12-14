@@ -14,20 +14,23 @@ run:
 result:
   metric: Correct views of 256-event Bell tables
   unit: correct out of 4608
-  baseline: 2303
-  value: 3991
-  repeats: 1
+  baseline: 2301
+  value: 3989
+  repeats: 3
   seed: 107
-  conditions: Original locked run. 192 groups from 96 blocks, 24 permutations each. Base vs varied LoRA, final
-    checkpoint, batch 96, bfloat16, greedy between digits. 95 vs 90 groups pass all orders. Sign rule 4608.
-    Retrospective budget chosen for separation from training. One training seed.
+  conditions: Three paired inference repetitions with identical weights and seed 107, bfloat16, batch 96, greedy
+    between digits. 192 groups from 96 blocks, 24 orders each. All orders correct in 94 vs 90 groups. Sign
+    rule 4608. One training seed. Retrospective 256-event slice.
   points:
   - label: 256 events, all views
+    baseline: 2301
+    value: 3989
+  - label: 256 events, groups correct in every order
+    baseline: 94
+    value: 90
+  - label: Historical mixed-budget batches, 256-event views
     baseline: 2303
     value: 3991
-  - label: 256 events, groups correct in every order
-    baseline: 95
-    value: 90
 optimization:
   category: ''
   dataset: ''
@@ -35,19 +38,19 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: ''
+  checkpoint: https://huggingface.co/ayushozha/quanta-bell-lora
   recipe: quanta/recipe.yaml
   command: python quanta/experiment.py train
-  dataset: ''
+  dataset: https://huggingface.co/datasets/ayushozha/quanta-bell-records
   dataset_code: quanta/experiment.py
   generated_with: []
   eval_command: python quanta/experiment.py eval
-  eval_data: eval.jsonl in the training dataset repository
+  eval_data: https://huggingface.co/datasets/ayushozha/quanta-bell-records/blob/main/eval.jsonl
   post: ''
 partner:
   used: ''
   url: ''
-  video: ''
+  video: https://huggingface.co/ayushozha/quanta-bell-lora/resolve/main/media/QUANTA.mp4
 final_review: false
 trajectories: []
 builds_on:
@@ -58,7 +61,7 @@ builds_on:
 - https://github.com/metamath/set.mm
 - https://github.com/david-a-wheeler/mmverify.py
 - https://doi.org/10.1038/s41586-023-05885-0
-writeup: ''
+writeup: https://huggingface.co/spaces/ayushozha/quanta-lab
 artifacts:
 - quanta/evidence
 - quanta/pins.json
@@ -66,8 +69,8 @@ artifacts:
 agents:
 - name: OpenAI Codex
   model: GPT-6
-notes: Private preparation. Actual hardware was an RTX 5090 Laptop GPU, outside the listed types. No qualifying
-  time recorded. Public links pending. Full historical study is separate from the 256-event evaluation.
+notes: RTX 5090 Laptop GPU, outside listed types. No qualifying hardware time claimed. The original mixed-budget
+  run and dedicated evaluation differ by two correct answers per arm. See quanta/evidence/rerun.txt.
 limitations: One archive, one training seed. Identical prompt collisions at smaller historical budgets. Outcomes
   from both stations and the correlation convention are supplied. A label-aware threshold also works at this
   budget.

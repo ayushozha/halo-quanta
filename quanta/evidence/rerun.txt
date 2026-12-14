@@ -1,0 +1,8 @@
+Output /out
+GPU NVIDIA GeForce RTX 5090 Laptop GPU
+{"arm": "base", "repeat": 1, "correct": 2301, "views": 4608, "accuracy": 0.4993489583333333, "all_orders": 94, "seconds": 14.322}
+{"arm": "varied", "repeat": 1, "correct": 3989, "views": 4608, "accuracy": 0.8656684027777778, "all_orders": 90, "seconds": 15.831}
+{"arm": "base", "repeat": 2, "correct": 2301, "views": 4608, "accuracy": 0.4993489583333333, "all_orders": 94, "seconds": 10.061}
+{"arm": "varied", "repeat": 2, "correct": 3989, "views": 4608, "accuracy": 0.8656684027777778, "all_orders": 90, "seconds": 15.708}
+{"arm": "base", "repeat": 3, "correct": 2301, "views": 4608, "accuracy": 0.4993489583333333, "all_orders": 94, "seconds": 9.849}
+{"arm": "varied", "repeat": 3, "correct": 3989, "views": 4608, "accuracy": 0.8656684027777778, "all_orders": 90, "seconds": 15.925}

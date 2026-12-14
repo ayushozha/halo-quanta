@@ -45,6 +45,8 @@ After seeing the original results we selected the entire 256-event budget for th
 
 The varied adapter answered 99.44% of setting-0 presentations correctly and 73.78% of setting-1 presentations correctly. A shortcut using the first count and its sign label also solved this budget. The evidence supports an improvement in average accuracy, with persistent sensitivity to order. Repeated views and nested budgets are dependent.
 
+**Dedicated evaluation.** Three paired inference runs with batches containing only 256-event examples each produced 2,301 correct base answers and 3,989 correct adapter answers out of 4,608. The base passed 94 groups in every layout and the adapter passed 90. Each arm scored two fewer correct answers than in the original mixed-budget batches. The model weights were unchanged. These are repeated evaluations of one training seed.
+
 ## Reproduction and resources
 
 Inside the Halo 1.3.0 image, run `python quanta/experiment.py eval` using the populated competition manifest or supply local `--dataset` and `--checkpoint` directories. Rebuild the data with `python quanta/experiment.py build --archive /data/eth.zip --output /tmp/quanta-data`. Train with `python quanta/experiment.py train --dataset /tmp/quanta-data --arm varied` and repeat with `--arm fixed`. The runner checks hashes and writes outside the checkout.

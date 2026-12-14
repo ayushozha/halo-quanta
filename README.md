@@ -6,7 +6,7 @@
 
 **When the columns move, does the answer change?** An early adapter recovered all 256 hidden settings in a Bell experiment development set. We moved the four counts together with their labels. In 12 of the 24 layouts it missed every answer.
 
-[Read the study](quanta/WRITEUP.md) · [Inspect the original protocol](quanta/evidence/PROTOCOL.md) · [See all budgets](quanta/evidence/results.json) · [Reproduce](#reproduce) · [Competition brief](competition/SUBMISSION.md)
+[Watch the film](https://huggingface.co/ayushozha/quanta-bell-lora/resolve/main/media/QUANTA.mp4) · [Interactive demo](https://huggingface.co/spaces/ayushozha/quanta-lab) · [Read the study](quanta/WRITEUP.md) · [Inspect the original protocol](quanta/evidence/PROTOCOL.md) · [See all budgets](quanta/evidence/results.json) · [Reproduce](#reproduce) · [Competition brief](competition/SUBMISSION.md)
 
 ## One table, two answers
 
@@ -34,6 +34,8 @@ Average accuracy improved from **49.98% to 86.61%** against the base. The traine
 
 **Why two sample sizes appear in the project.** The original study specified 128 events. Its fixed and varied adapters achieved 58.2% and 87.5% on the eight unseen layouts. Some 128-event prompts duplicated training prompts despite disjoint event IDs. For the competition draft we retrospectively report every 256-event group, twice the largest training count. We preserved the original protocol and results. This is a reanalysis of the same archive.
 
+**Dedicated evaluation.** Three paired inference runs with batches containing only 256-event examples each produced 2,301 correct base answers and 3,989 correct adapter answers out of 4,608. The base passed 94 groups in every layout and the adapter passed 90. Each arm scored two fewer correct answers than in the original mixed-budget batches. The model weights were unchanged. These are repeated evaluations of one training seed.
+
 ## Reproduce
 
 Use the Halo 1.3.0 image corresponding to the [base commit](https://github.com/whitecircle/halo/commit/d18283633f241412d888c2d9a3c3858698be38bd). From the checkout root inside that environment, supply the unpacked dataset and adapter directories. Commands write to fresh temporary directories. Scoring requires a CUDA GPU and the pinned base snapshot.
@@ -56,7 +58,7 @@ python quanta/experiment.py train --dataset /tmp/quanta-data --arm varied
 python quanta/experiment.py train --dataset /tmp/quanta-data --arm fixed
 ~~~
 
-The evaluation command without paths reads the public repositories from the [manifest](competition/submission.yaml) once published. **Private draft** · The public links and film are pending. The supplied evaluation checks the original adapter hashes. Training again can produce different weights.
+Run `python quanta/experiment.py eval` for the public [model](https://huggingface.co/ayushozha/quanta-bell-lora) and [dataset](https://huggingface.co/datasets/ayushozha/quanta-bell-records). [Interactive article](https://huggingface.co/spaces/ayushozha/quanta-lab). The supplied evaluation checks the original adapter hashes. Training again can produce different weights.
 
 ## What the laboratory shows
 
