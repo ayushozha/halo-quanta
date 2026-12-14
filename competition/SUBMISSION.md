@@ -1,45 +1,23 @@
-# Submission
+# QUANTA — Learning the Laws of Reality
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**ft-hf** · Qwen/Qwen3-0.6B · Team lead: @ayushozha
 
-## Track
+Intended public branch `quanta-real` · Private draft · No partner track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## What changed
 
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We trained a LoRA adapter with Halo on measured ETH Bell records. The task is to recover a masked setting from labeled joint counts. Varying the order during training tests whether a model can read the same evidence in different arrangements.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+At 256 events per group the base answered 2,303 of 4,608 views correctly and the varied adapter answered 3,991. Across all 24 orders, the base passed 95 of 192 groups and the adapter passed 90. A sign rule answered all 4,608 views correctly. The prompt supplies the sign convention.
 
-## How to reproduce
+We selected this budget retrospectively because smaller groups sometimes repeated training prompts. All groups come from one archive. This tests presentation robustness and does not establish discovery of physical laws.
 
-```bash
-# the one command from run.command in submission.yaml
-```
+## Reproduction
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+Run `python quanta/experiment.py eval` in the Halo image after the model and dataset links are populated. See [local commands](../README.md#reproduce), [training recipe](../quanta/recipe.yaml), [methods and attribution](../quanta/WRITEUP.md) and [the manifest](submission.yaml). We used the original Halo SFT trainer, Qwen weights and Storz et al.'s archived measurements.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @ayushozha, 2026-12-13

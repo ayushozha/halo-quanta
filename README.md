@@ -1,3 +1,75 @@
+# QUANTA — Learning the Laws of Reality
+
+**White Circle Halo Competition · ft-hf · Qwen3-0.6B · Supervised LoRA**
+
+![Rendered twin measurement stations from the Quanta laboratory](quanta/bench.jpg)
+
+**When the columns move, does the answer change?** An early adapter recovered all 256 hidden settings in a Bell experiment development set. We moved the four counts together with their labels. In 12 of the 24 layouts it missed every answer.
+
+[Read the study](quanta/WRITEUP.md) · [Inspect the original protocol](quanta/evidence/PROTOCOL.md) · [See all budgets](quanta/evidence/results.json) · [Reproduce](#reproduce) · [Competition brief](competition/SUBMISSION.md)
+
+## One table, two answers
+
+The first 256-event test group comes from block 168 of the [ETH Zürich Bell experiment](https://doi.org/10.3929/ethz-b-000624026). Alice's setting is fixed at 0. Bob's recorded setting is 1. Each sign pair names an outcome at the two stations.
+
+| Display order | First | Second | Third | Fourth | Varied adapter |
+| --- | --- | --- | --- | --- | --- |
+| Original | ++ 21 | +− 108 | −+ 93 | −− 34 | **1** ✓ |
+| Reordered | ++ 21 | −− 34 | +− 108 | −+ 93 | **0** ✗ |
+
+The evidence is identical. The prediction changes. This is why we report both accuracy per presentation and how often the model gets a group right in **every** order.
+
+## What changed with post-training
+
+We trained two fresh rank-32 LoRA adapters using Halo. Each saw the same 106,496 recorded events, 1,536 prompts and 288 optimizer updates. One saw a fixed order. The other saw 16 different orders, with one presentation per group. We withheld eight orders.
+
+| 256 recorded events per group | Correct views / 4,608 | Correct in all orders / 192 |
+| --- | ---: | ---: |
+| Original model | 2,303 | 95 |
+| Fixed-order adapter | 2,210 | 24 |
+| **Varied-order adapter** | **3,991** | **90** |
+| Sign rule | 4,608 | 192 |
+
+Average accuracy improved from **49.98% to 86.61%** against the base. The trained model passed five fewer groups under the strict test. The simple sign rule stayed ahead. Views repeat the same 192 groups, drawn from 96 blocks in one archive.
+
+**Why two sample sizes appear in the project.** The original study specified 128 events. Its fixed and varied adapters achieved 58.2% and 87.5% on the eight unseen layouts. Some 128-event prompts duplicated training prompts despite disjoint event IDs. For the competition draft we retrospectively report every 256-event group, twice the largest training count. We preserved the original protocol and results. This is a reanalysis of the same archive.
+
+## Reproduce
+
+Use the Halo 1.3.0 image corresponding to the [base commit](https://github.com/whitecircle/halo/commit/d18283633f241412d888c2d9a3c3858698be38bd). From the checkout root inside that environment, supply the unpacked dataset and adapter directories. Commands write to fresh temporary directories. Scoring requires a CUDA GPU and the pinned base snapshot.
+
+~~~bash
+python quanta/experiment.py eval --dataset /data/quanta --checkpoint /models/quanta
+~~~
+
+To rescore the locked predictions without a GPU, use Python 3.12 with NumPy and PyYAML. The audit checks the hashes of the original prediction files and includes all 256-event groups.
+
+~~~bash
+python quanta/audit.py /data/quanta /models/quanta/blind
+~~~
+
+The dataset directory contains `fixed.jsonl`, `varied.jsonl` and `eval.jsonl`. The adapter directory contains `adapter_config.json` and `adapter_model.safetensors`. For the data rebuild, use the original ETH ZIP identified by [SHA-256](quanta/pins.json) and an empty output directory.
+
+~~~bash
+python quanta/experiment.py build --archive /data/eth.zip --output /tmp/quanta-data
+python quanta/experiment.py train --dataset /tmp/quanta-data --arm varied
+python quanta/experiment.py train --dataset /tmp/quanta-data --arm fixed
+~~~
+
+The evaluation command without paths reads the public repositories from the [manifest](competition/submission.yaml) once published. **Private draft** · The public links and film are pending. The supplied evaluation checks the original adapter hashes. Training again can produce different weights.
+
+## What the laboratory shows
+
+- **Measurements.** From 1,048,576 ETH trials, the independent calculation gives CHSH S = 2.074724 against the local bound of 2. A separate two-qubit state estimate has 80.44% overlap with its target.
+- **Simulations.** Double-slit interference, a Mach–Zehnder interferometer, teleportation and the Bernstein–Vazirani circuit illustrate ideal theory. Branching worlds illustrate an interpretation.
+- **Earlier tests.** Neighbor interpolation beat our first adapter on the X-ray excerpt. The model completed 0 of 28 whole proofs under formal checking. The submitted adapter uses only measured Bell records.
+
+The next experiment is to freeze a new acquisition before training and test whether the prediction survives a change of apparatus. Learning quantum dynamics and discovering new laws remain research goals.
+
+---
+
+## Halo framework and competition instructions
+
 <p align="center">
     <img src="/logo.png" height="100" alt="Halo logo: a white ring on black">
     <h3 align="center">Halo Competition</h3>
