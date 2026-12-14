@@ -51,7 +51,7 @@ partner:
   used: ''
   url: ''
   video: https://huggingface.co/ayushozha/quanta-bell-lora/resolve/main/media/QUANTA.mp4
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
 - https://huggingface.co/Qwen/Qwen3-0.6B

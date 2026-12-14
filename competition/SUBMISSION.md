@@ -18,6 +18,8 @@ We selected this budget retrospectively because smaller groups sometimes repeate
 
 Run `python quanta/experiment.py eval` in the Halo image. See [local commands](../README.md#reproduce), [training recipe](../quanta/recipe.yaml), [methods and attribution](../quanta/WRITEUP.md) and [the manifest](submission.yaml). We used the original Halo SFT trainer, Qwen weights and Storz et al.'s archived measurements.
 
+[Public write-up](https://huggingface.co/spaces/ayushozha/quanta-lab)
+
 ## Acknowledgment
 
 - Rules read and accepted by: @ayushozha, 2026-12-13
